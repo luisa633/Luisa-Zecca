@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bernini | Tra Acqua e Marmo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --bg-marmo: #fcfcfc;
+            --blu-profondo: #142d42;
+            --blu-istituzionale: #2F5D7E;
+            --blu-acqua-soft: rgba(47, 93, 126, 0.05);
+            --linea-marmo: rgba(0,0,0,0.06);
+            --transition-museo: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-marmo); color: #1a1a1a; margin: 0; }
+
+        /* SIDEBAR */
+        #sidebar { width: 300px; height: 100vh; position: fixed; left: 0; top: 0; background: white; border-right: 1px solid var(--linea-marmo); display: flex; flex-direction: column; z-index: 1000; }
+        .sidebar-header { padding: 40px; border-bottom: 1px solid var(--linea-marmo); }
+        .sidebar-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--blu-profondo); font-weight: 700; }
+        .nav-links-list { list-style: none; padding: 10px 0; margin: 0; }
+        .nav-links-list a { padding: 12px 40px; display: block; text-decoration: none; color: #666; font-size: 0.8rem; transition: var(--transition-museo); letter-spacing: 0.5px; }
+        .nav-links-list a:hover, .nav-links-list a.active { color: var(--blu-istituzionale); background: var(--blu-acqua-soft); border-right: 3px solid var(--blu-istituzionale); font-weight: 600; }
+
+        /* MAIN WRAPPER */
+        #main-wrapper { margin-left: 300px; }
+        
+        /* HERO SECTION */
+        .hero-intro { height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: flex-start; padding-left: 10%; background: #000; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(0,0,0,0.7) 20%, rgba(0,0,0,0.1) 100%), url('https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=2000'); background-size: cover; background-position: center; }
+        .hero-content { position: relative; z-index: 10; color: white; max-width: 700px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 5.5rem; line-height: 0.9; margin-bottom: 20px; }
+
+        /* Grafica Fluida Acqua */
+        .water-path { position: absolute; width: 100%; height: 150px; bottom: 30%; left: 0; opacity: 0.3; pointer-events: none; }
+
+        /* BOTTONE BLU PIENO (Spotify Style) */
+        .btn-callout { 
+            background: var(--blu-istituzionale); 
+            color: white; 
+            padding: 18px 45px; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            text-decoration: none; 
+            display: inline-block; 
+            border-radius: 2px;
+            transition: var(--transition-museo);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .btn-callout:hover { background: #1e405a; transform: translateY(-3px); color: white; box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+        /* DECORAZIONE MARMO */
+        .marble-detail { display: inline-block; width: 25px; height: 25px; border: 1px solid var(--blu-istituzionale); position: relative; margin-right: 15px; vertical-align: middle; }
+        .marble-detail::after { content: ''; position: absolute; top: 50%; left: -5px; width: 35px; height: 1px; background: var(--blu-istituzionale); transform: rotate(-45deg); opacity: 0.5; }
+
+        /* PAGINE E CONTENITORI */
+        .page-content { display: none; opacity: 0; }
+        .page-content.active { display: block; opacity: 1; }
+        .tappa-section { padding: 100px 80px; max-width: 1300px; }
+
+        .container-tecnico { 
+            background: white; border: 1px solid var(--linea-marmo); padding: 35px; position: relative;
+            background-image: radial-gradient(var(--linea-marmo) 1px, transparent 1px); background-size: 20px 20px;
+        }
+        .container-esperienziale { background: var(--blu-acqua-soft); border-radius: 40px; padding: 40px; border: 1px solid rgba(47, 93, 126, 0.1); }
+
+        .map-frame { border-radius: 4px; overflow: hidden; border: 1px solid var(--linea-marmo); height: 300px; }
+        .service-tag { background: white; border: 1px solid var(--linea-marmo); padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; margin: 0 8px 8px 0; display: inline-block; }
+        /* Specchietto Accessibilità */
+.access-box {
+    background: #fff;
+    border: 1px solid var(--linea-marmo);
+    border-left: 3px solid var(--blu-istituzionale); /* Richiamo al marmo/blu */
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.access-box i {
+    color: var(--blu-istituzionale);
+    font-size: 1.2rem;
+}
+
+.access-box span {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.access-label {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.65rem;
+    margin-bottom: 4px;
+    color: var(--blu-profondo);
+}
+.box-letterario {
+    background: linear-gradient(135deg, #f0f4f7 0%, #ffffff 100%); /* Sfumatura acqua */
+    border-radius: 40px;
+     /* Forma morbida / acqua */
+    padding: 50px;
+    margin: 40px 0;
+    position: relative;
+    border: 1px solid rgba(47, 93, 126, 0.1);
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.02);
+}
+
+.marble-detail {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 1px;
+    background: #2F5D7E; 
+    /* Linea geometrica / marmo */
+}
+
+.box-letterario blockquote::before {
+    content: '“';
+    font-size: 4rem;
+    color: #2F5D7E;
+    opacity: 0.1;
+    position: absolute;
+    top: 10px;
+    left: 30px;
+}
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">Bernini</h1>
+            <p class="small text-muted text-uppercase" style="letter-spacing:3px; font-size:0.55rem">Itinerario d'Arte</p>
+        </div>
+        <ul class="nav-links-list">
+            <li><a href="#" class="active" id="nav-home" onclick="showPage('home')">Introduzione</a></li>
+        </ul>
+        <div class="px-4 mt-2"><span class="small text-muted text-uppercase" style="font-size:0.6rem; letter-spacing:2px">Le Tappe</span></div>
+        <ul class="nav-links-list" id="sidebar-tappe"></ul>
+    </aside>
+
+    <main id="main-wrapper">
+        <section id="page-home" class="page-content active">
+            <div class="hero-intro">
+                <div class="hero-bg"></div>
+                <svg class="water-path" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                    <path fill="none" stroke="white" stroke-width="0.5" d="M0,160 C320,300 420,30 640,200 C860,370 1120,50 1440,200" opacity="0.4"></path>
+                </svg>
+                <div class="hero-content">
+                    <div class="marble-detail" style="border-color: white;"></div>
+                    <span style="text-transform:uppercase; letter-spacing:6px; font-size:0.7rem;">Digital Archive</span>
+                    <h2 class="hero-title">Tra Acqua<br>& Marmo</h2>
+                    <p class="fs-5 fw-light mb-5" style="max-width: 500px; opacity: 0.8;">Un'esplorazione tattile e visiva attraverso i capolavori idraulici di Gian Lorenzo Bernini.</p>
+                    <a href="#" class="btn-callout" onclick="showPage('tappa-0')">Inizia il percorso</a>
+                </div>
+            </div>
+        </section>
+        <div id="tappe-container"></div>
+    </main>
+
+<script>
+const data = {
+  "tappe": [
+    {
+      "nome": "Fontana del Tritone",
+      "coord": "41.9031,12.4889",
+      "desc": "Il Tritone soffia nella sua conchiglia, sprigionando un getto che sfida la gravità e trasforma Piazza Barberini in un palcoscenico marino.",
+      "tecnica": "L'assenza di un pilastro centrale massiccio crea un effetto di leggerezza assoluta, sorretto solo dalle code intrecciate dei delfini.",
+      "curiosita": "È stata la prima fontana urbana di Roma a rompere con la tradizione delle 'mostre' d'acqua piatte.",
+      "servizi": ["Metro Barberini", "Caffè Storici", "Taxi", "Nasoni"],
+      "photo": "Inquadra dal basso verso l'alto per catturare il momento esatto in cui l'acqua incontra il cielo.",
+      "spotify": "https://open.spotify.com/track/0NkRoAEwe5gmoX7Ps8pCa7?si=9b75666df4bf4f5b",
+      "accessibilita": "ingresso gratuito",
+      "letteratura": {
+      "testo":  "la pietra di bernini corrosa dal tempo e dalle acque, brillava singolarmente al sole come se i delfini, la conchiglia e il tritone fosser divenuti d'una materia più diafana, non pietra e non ancor cristallo",
+      "autore": "Gabriele D'Annunzio, Il Piacere",
+      "connessione": "D'Annunzio descrive la fontana del Tritone come un'opera che sembra sospesa tra la solidità del marmo e la leggerezza dell'acqua, creando un'immagine di bellezza eterea e quasi magica, proprio come se fosse fatta di una materia più diafana, non completamente solida né completamente liquida."
+      }
+    },
+    {
+      "nome": "Fontana della Barcaccia",
+      "coord": "41.9060,12.4827",
+      "desc": "Una scultura semisommersa che sembra galleggiare perennemente ai piedi della scalinata di Trinità dei Monti.",
+      "tecnica": "Ingegneria d'emergenza: scavata sotto il livello stradale per gestire la scarsissima pressione dell'acquedotto.",
+      "curiosita": "Le api scolpite sulla barca sono il simbolo araldico della famiglia Barberini.",
+      "servizi": ["Metro Spagna", "Negozzi", "Fontanella", "bar"],
+      "photo": "Posizionati lateralmente per vedere il velo d'acqua che scivola uniformemente sui bordi di marmo.",
+      "spotify": "https://open.spotify.com/track/51Z0G9wCaGl2pcBISoJu9x?si=e71a53f3be234d4a", 
+      "accessibilita": "ingresso gratuito",
+      "letteratura": {
+        "testo": "La fontana della Barcaccia, con la sua forma bassa e larga, sembra una barca che si è adagiata dolcemente sul fondo, come se il tempo stesso avesse voluto preservare quel momento di quiete eterna",
+        "autore": "Gabriele D'Annunzio, Il Piacere",
+        "connessione": "D'Annunzio descrive la fontana della Barcaccia come un'opera che sembra sospesa tra la solidità del marmo e la leggerezza dell'acqua, creando un'immagine di bellezza eterea e quasi magica, proprio come se fosse fatta di una materia più diafana, non completamente solida né completamente liquida."
+      } 
+    },
+    {
+      "nome": "Fontana dei Quattro Fiumi",
+      "coord": "41.8989,12.4731",
+      "desc": "Quattro giganti che reggono un obelisco sospeso sul vuoto, trasformando Piazza Navona in un teatro cosmico.",
+      "tecnica": "L'obelisco poggia su una roccia traforata: una sfida estrema alle leggi della statica e della percezione.",
+      "curiosita": "Bernini ottenne l'incarico mostrando un modello in argento talmente bello da incantare Donna Olimpia.",
+      "servizi": ["Artisti", "Ristoranti", "Bus Stop"],
+      "photo": "Scatta attraverso l'arco della roccia per incorniciare gli angoli barocchi della piazza.",
+      "spotify": "https://open.spotify.com/track/2aGVaPv3LqzTLkyw4qrPKn?si=1c658d2337ff4e04",
+      "accessibilita": "ingresso gratuito",
+      "letteratura": {
+        "testo": "La fontana dei Quattro Fiumi, con la sua struttura monumentale, rappresenta un'opera d'arte che unisce la grandezza classica alla maestria barocca",
+        "autore": "Gabriele D'Annunzio, Il Piacere",
+        "connessione": "D'Annunzio descrive la fontana dei Quattro Fiumi come un'opera che sembra sospesa tra la solidità del marmo e la leggerezza dell'acqua, creando un'immagine di bellezza eterea e quasi magica, proprio come se fosse fatta di una materia più diafana, non completamente solida né completamente liquida."
+      }
+    },
+    {
+      "nome": "Ponte Sant'Angelo",
+      "coord": "41.9018,12.4663",
+      "desc": "Un corteo di angeli che regge i simboli della Passione, creando una via sacra sospesa sopra lo scorrere del Tevere.",
+      "tecnica": "Panneggio 'volante': il marmo è scolpito così sottile da sembrare tessuto mosso dal vento reale del fiume.",
+      "curiosita": "Gli angeli originali di Bernini sono oggi conservati nella chiesa di Sant'Andrea delle Fratte.",
+      "servizi": ["Castel S.Angelo", "Bookshop", "Panorama"],
+      "photo": "Vieni all'ora blu: la luce calda del castello contrasta perfettamente con il marmo freddo degli angeli.",
+      "spotify": "https://open.spotify.com/track/4zb0g3sxejRXrx3SPVcOHU?si=4f9996727c354592",
+      "accessibilita": "ingresso gratuito",
+      "letteratura": {
+        "testo": "Il ponte Sant'Angelo, con la sua struttura monumentale, rappresenta un'opera d'arte che unisce la grandezza classica alla maestria barocca",
+        "autore": "Gabriele D'Annunzio, Il Piacere",
+        "connessione": "D'Annunzio descrive il ponte Sant'Angelo come un'opera che sembra sospesa tra la solidità del marmo e la leggerezza dell'acqua, creando un'immagine di bellezza eterea e quasi magica, proprio come se fosse fatta di una materia più diafana, non completamente solida né completamente liquida."
+      }
+
+    }
+  ]
+};
+
+function showPage(id) {
+    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links-list a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const navLink = document.getElementById('nav-' + id);
+    if(navLink) navLink.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function init() {
+    const sideNav = document.getElementById('sidebar-tappe');
+    const container = document.getElementById('tappe-container');
+
+    data.tappe.forEach((t, i) => {
+    sideNav.innerHTML += `<li><a href="#" id="nav-tappa-${i}" onclick="showPage('tappa-${i}')">${t.nome}</a></li>`;
+    container.innerHTML += `
+        <section id="page-tappa-${i}" class="page-content">
+            <div class="tappa-section">
+                <div class="mb-5">
+                    <div class="marble-detail"></div>
+                    <span class="text-uppercase text-muted" style="letter-spacing:3px; font-size:0.7rem">Opera 0${i+1}</span>
+                    <h2 class="sidebar-title" style="font-size: 4rem; margin-top: 10px;">${t.nome}</h2>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-lg-7">
+                        <div class="container-esperienziale mb-5">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-eye me-2"></i>L'Esperienza</h5>
+                            <p class="lead fw-light">${t.desc}</p>
+                            <div class="mt-4 pt-3 border-top border-secondary border-opacity-10">
+                                <p class="small text-muted"><i class="bi bi-camera me-2"></i><strong>Tip Fotografico:</strong> ${t.photo}</p>
+                            </div>
+                        </div>
+                        <div class="container-tecnico">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-uppercase fw-bold small mb-3" style="letter-spacing:1px; color:var(--blu-istituzionale)">Rigore Tecnico</h6>
+                                    <p class="small text-muted">${t.tecnica}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-uppercase fw-bold small mb-3" style="letter-spacing:1px; color:var(--blu-istituzionale)">Il Segreto</h6>
+                                    <p class="small text-muted">${t.curiosita}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="map-frame mb-4">
+                            <iframe width="100%" height="100%" frameborder="0" src="http://googleusercontent.com/maps.google.com/maps?q=${t.coord}&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+                        </div>
+                        <div class="mb-4">
+                            <h6 class="text-uppercase small fw-bold mb-3" style="letter-spacing:2px">Dintorni</h6>
+                            ${t.servizi.map(s => `<span class="service-tag">${s}</span>`).join('')}
+                        </div>
+                        <div class="access-box mb-4">
+                            <i class="bi bi-person-wheelchair"></i>
+                            <span class="access-label">Accessibilità</span>
+                            <span>${t.accessibilita}</span>
+                        </div>
+                        <a href="${t.spotify}" target="_blank" class="btn-callout w-100 text-center" style="padding: 15px;">
+                            <i class="bi bi-spotify me-2"></i>Esperienza Sonora
+                        </a>
+                    </div>
+                </div> <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="box-letterario">
+                            <div class="marble-detail"></div> 
+                            <div class="content-literary">
+                                <span class="label-tech" style="color: #2F5D7E; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Riflessi Letterari</span>
+                                <blockquote style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8rem; margin: 30px 0; line-height: 1.4; color: var(--blu-profondo);">
+                                    "${t.letteratura.testo}"
+                                </blockquote>
+                                <p class="small text-uppercase letter-spacing-2" style="font-weight: 700; color: var(--blu-profondo);">— ${t.letteratura.autore}</p>
+                                <div style="max-width: 850px;">
+                                    <p class="mt-4 text-muted" style="border-top: 1px solid rgba(0,0,0,0.08); padding-top: 20px; font-size: 1rem; line-height: 1.6;">
+                                        ${t.letteratura.connessione}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> </div> </section>
+    `;
+});
+}
+
+init();
+</script>
+</body>
+</html> 
